@@ -1,6 +1,4 @@
-= PPU (video-device)
-
-== Specs
+= Specs
 
 Will start similar to the SNES PPU but may change over time
 
