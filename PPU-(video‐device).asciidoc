@@ -52,7 +52,7 @@ Front S1 B1 S2 B2 S3 B3 Back
 
 == 0x0000 : Base Config
 
-[cols="16", halign="center"]
+[cols="14", halign="center"]
 |====
 |0|1|2-4|5|6|7|8|9|A|B|C|D|E|F|
 |Graphics Disable|Screen Brightness|S1 Size Toggle|-|-|-|-|-|-|-|-|-|-|-|
@@ -64,7 +64,7 @@ Default (0) is 8x8, 1 is 16x16
 
 |====
 |0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|
-|BG1 Size Toggle|BG2 Size Toggle|BG3 Size Toggle|S1 Size Toggle|S1 Size Toggle|S1 Size Toggle|-|-|-|-|-|-|-|-|-|-|-|-|
+|BG1 Size Toggle|BG2 Size Toggle|BG3 Size Toggle|S1 Size Toggle|S1 Size Toggle|S1 Size Toggle|-|-|-|-|-|-|-|-|-|-|
 |====
 
 
