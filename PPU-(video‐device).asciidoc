@@ -5,14 +5,34 @@ Will start similar to the SNES PPU but may change over time
 [cols="1,1"]
 |===
 |RAM
-|64KB SRAM
+|64KB SRAM (32 KWord)
 
-|Palette
+|Palette Data
 |256 entries x 16bit (5 bits per colour)
 
 |Sprite Data
 |128 x 32bit entries
 |=== 
+
+= Address Range
+
+Where XX is the segment the PPU is mapped to
+
+[cols="1,1"]
+|===
+|Registers
+|0x00XX_0000 - 0x00XX_FFFF
+
+|Palette Data
+|0x00XX_6000 - 0x00XX_6100
+
+|Sprite Data
+|0x00XX_7000 - 0x00XX_7100
+
+|Direct VRAM access (accessing outside of v/hblank is a no op)
+|0x00XX_8000 - 0x00XX_FFFF
+|=== 
+
 
 
 
