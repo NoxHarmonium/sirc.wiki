@@ -123,4 +123,6 @@ Default (0) is 8x8, 1 is 16x16
 |Base address in VRAM segment of sprite tile data|
 |====
 
+Potential features:
 
+- Some sort of nice transparency effects? https://wiki.superfamicom.org/transparency
