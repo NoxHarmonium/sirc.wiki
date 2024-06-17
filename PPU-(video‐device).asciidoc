@@ -37,19 +37,35 @@ Where XX is the segment the PPU is mapped to
 
 Simple packed 2bpp/4bpp palette offset from sprite/tile base palette index
 
+= Graphics Mode
+
+Start with a single graphics mode similar to mode 1 on the snes
+
+Three background layers, (2x4bpp, 1x2bpp)
+Three sprite layers (all 4bpp)
+
+B1 is the 2bpp
+
+Front S1 B1 S2 B2 S3 B3 Back
+
 = Registers
 
 == 0x0000 : Base Config
 
 [cols="16", halign="center"]
 |====
-|0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|
-|Graphics Disable|Screen Brightness|-|-|-|-|-|-|-|-|-|-|-|-|-|-|-|
+|0|1|2-4|5|6|7|8|9|A|B|C|D|E|F|
+|Graphics Disable|Screen Brightness|S1 Size Toggle|-|-|-|-|-|-|-|-|-|-|-|-|
 |====
 
+== 0x0001 : Tile Sizes
 
+Default (0) is 8x8, 1 is 16x16
 
-
+|====
+|0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F|
+|BG1 Size Toggle|BG2 Size Toggle|BG3 Size Toggle|S1 Size Toggle|S1 Size Toggle|S1 Size Toggle|-|-|-|-|-|-|-|-|-|-|-|-|
+|====
 
 
 
