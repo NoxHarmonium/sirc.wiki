@@ -68,8 +68,6 @@ Default (0) is 8x8, 1 is 16x16
 |B1 Size Toggle|B2 Size Toggle|B3 Size Toggle|Reserved|S1 Size Toggle|S2 Size Toggle|S3 Size Toggle|Reserved|-|-|-|-|-|-|-|-|-
 |====
 
-== 
-
 == 0x0002 - 0x0005 : BG Tilemap Addresses
 
 0x0002 = B1
@@ -96,12 +94,33 @@ Default (0) is 8x8, 1 is 16x16
 |Base address in VRAM segment of BG tile data|
 |====
 
-== 0x00A-0x000D : Sprite Tile Addresses
+== 0x000A-0x000D : BG Scroll X
 
-0x000A = S1
-0x000B = S2
-0x000C = S3
+0x000A = B1
+0x000B = B2
+0x000C = B3
 0x000D = Reserved
+
+[cols="2"]
+|====
+|0-5|6-F|
+|-|BG scroll X amount in pixels (0-1023)|
+|====
+
+== 0x000E-0x0011 : BG Scroll Y
+
+0x000E = B1
+0x000F = B2
+0x0010 = B3
+0x0011 = Reserved
+
+[cols="2"]
+|====
+|0-5|6-F|
+|-|BG scroll Y amount in pixels (0-1023)|
+|====
+
+== 0x0012 : Sprite Tile Address
 
 [cols="1"]
 |====
