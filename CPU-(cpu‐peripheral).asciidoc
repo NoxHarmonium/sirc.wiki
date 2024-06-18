@@ -102,8 +102,7 @@ Indirect Register with Pre Decrement::
 Implied::
     Not really an addressing mode but the absence of one. Used for instructions that don't have operands (e.g. NOOP)
 Short Immediate::
-    Same as immediate but 
-
+    Same as immediate but the value can only be 8-bit. This is to allow room for shift information. (e.g. #123)
 
 TODO: This table mixes up source/destination addressing. Maybe should be split into two tables, one for source and one for destination
 
