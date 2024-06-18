@@ -18,7 +18,7 @@ Similar to MIPS, it does not have any microcode. The main CPU loop has six stage
 
 The six stages are:
 
-....
+
 .Ordered
 . Instruction Fetch (first word)
 . Instruction Fetch (second word)
@@ -26,7 +26,7 @@ The six stages are:
 . Instruction Execution (and address calculation)
 . Memory Access (read/write or nop)
 . Write back (to registers)
-....
+
 
 = Instruction Format
 
@@ -38,12 +38,10 @@ An instruction that not need any arguments to execute. For example "NOOP".
 
 An implied instruction is made up of:
 
-....
 .Ordered
 . 6 bit instruction identifier
 . 22 bit reserved
 . 4 bit condition flags
-....
 
 == Immediate
 
@@ -51,13 +49,12 @@ An instruction can encode a fixed 16-bit argument into the instruction. For exam
 
 An immediate instruction is made up of:
 
-....
 .Ordered
 . 6 bit instruction identifier (max 64 instructions)
 . 4 bit register identifier
 . 16 bit value
 . 2 bit address register a, p or s (if any)
 . 4 bit conditions flags
-....
+
 
 
