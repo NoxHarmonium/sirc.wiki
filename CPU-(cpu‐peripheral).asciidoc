@@ -27,12 +27,11 @@ The six stages are:
 . Memory Access (read/write or nop)
 . Write back (to registers)
 
+== Instruction Format
 
-= Instruction Format
+There are four kinds of instructions that the CPU can decode:
 
-There are four kinds of instructions:
-
-== Implied
+=== Implied
 
 An instruction that not need any arguments to execute. For example "NOOP".
 
@@ -43,7 +42,7 @@ An implied instruction is made up of:
 . 22 bit reserved
 . 4 bit condition flags
 
-== Immediate
+=== Immediate
 
 An instruction can encode a fixed 16-bit operand into the instruction. For example "BRAN #-3"
 
@@ -56,7 +55,7 @@ An immediate instruction is made up of:
 . 2 bit address register a, p or s (if any)
 . 4 bit condition flags
 
-== Immediate (with shift)
+=== Immediate (with shift)
 
 Similar to immediate instruction but encoded fixed value can only be 8-bit to allow room for the shift information. For example "ADDI r1, #2, ASL #1"
 
@@ -70,7 +69,7 @@ An immediate (with shift) instruction is made up of:
 . 2 bit address register a, p or s (if any)
 . 4 bit condition flags
 
-== Register
+=== Register
 
 Used for operations on multiple registers. Since register IDs are only 4 bits it can support three register operand and an optional shift.  For example "ADDI r1, r2, r3, ASL #1"
 
@@ -83,6 +82,126 @@ Used for operations on multiple registers. Since register IDs are only 4 bits it
 . 2 bit address register a, p or s (if any)
 . 4 bit condition flags
 
+== Addressing Modes
+
+There are eight types of addressing modes that can make up an instruction:
+
+.Labeled
+Immediate::
+    Immediate is a single 16-bit value (e.g. #123)
+Register Direct::
+    References a specific register to store/load from (e.g. r2)
+Indirect Immediate::
+    For storing/loading from a memory address. References an address register to use as a pointer to a memory address, and an immediate value to add as an offset to that address. It is specified in brackets to make it clear that it is an indirect reference to the data. (e.g. (#123, a))
+Indirect Register::
+    For storing/loading from a memory address. References an address register to use as a pointer to a memory address, and another register to which should be used as an offset to that address. It is specified in brackets to make it clear that it is an indirect reference to the data. (e.g. (r3, a))
+Indirect Register with Post Increment::
+    Same as Indirect Register but will increment the address after the load/store. Useful for operating on stacks. (e.g. (r3, s)+)
+Indirect Register with Pre Decrement::
+    Same as Indirect Register but will increment the address after the load/store. Useful for operating on stacks. (e.g. -(r3, s))
+Implied::
+    Not really an addressing mode but the absence of one. Used for instructions that don't have operands (e.g. NOOP)
+Short Immediate::
+    Same as immediate but 
+
+
+TODO: This table mixes up source/destination addressing. Maybe should be split into two tables, one for source and one for destination
+
+
+[cols="9*", options="header"]
+|=================================================================================================================================================
+|      | Immediate | Register Direct | Indirect Immediate | Indirect Register | Post Increment | Pre Decrement | Implied | Immediate (Short+Shift)
+| ADDI | 0x00      |                 |                    |                   |                |               |         |                        
+| ADCI | 0x01      |                 |                    |                   |                |               |         |                        
+| SUBI | 0x02      |                 |                    |                   |                |               |         |                        
+| SBCI | 0x03      |                 |                    |                   |                |               |         |                        
+| ANDI | 0x04      |                 |                    |                   |                |               |         |                        
+| ORRI | 0x05      |                 |                    |                   |                |               |         |                        
+| XORI | 0x06      |                 |                    |                   |                |               |         |                        
+| LOAD | 0x07      |                 |                    |                   |                |               |         |                        
+| CMPI | 0x0A      |                 |                    |                   |                |               |         |                        
+| TSAI | 0x0C      |                 |                    |                   |                |               |         |                        
+| TSXI | 0x0E      |                 |                    |                   |                |               |         |                        
+| COPI | 0x0F      |                 |                    |                   |                |               |         |                        
+| STOR |           |                 | 0x10               | 0x11              |                | 0x13          |         |                        
+| LOAD |           |                 | 0x14               | 0x15              | 0x17           |               |         |                        
+| LDEA |           |                 | 0x18               | 0x19              |                |               |         |                        
+| BRAN |           |                 | 0x1A               | 0x1B              |                |               |         |                        
+| LJSR |           |                 | 0x1C               | 0x1D              |                |               |         |                        
+| BRSR |           |                 | 0x1E               | 0x1F              |                |               |         |                        
+| ADDI |           |                 |                    |                   |                |               |         | 0x20                   
+| ADCI |           |                 |                    |                   |                |               |         | 0x21                   
+| SUBI |           |                 |                    |                   |                |               |         | 0x22                   
+| SBCI |           |                 |                    |                   |                |               |         | 0x23                   
+| ANDI |           |                 |                    |                   |                |               |         | 0x24                   
+| ORRI |           |                 |                    |                   |                |               |         | 0x25                   
+| XORI |           |                 |                    |                   |                |               |         | 0x26                   
+| LOAD |           |                 |                    |                   |                |               |         | 0x27                   
+| CMPI |           |                 |                    |                   |                |               |         | 0x2A                   
+| TSAI |           |                 |                    |                   |                |               |         | 0x2C                   
+| TSXI |           |                 |                    |                   |                |               |         | 0x2E                   
+| COPI |           |                 |                    |                   |                |               |         | 0x2F                   
+| ADDR |           | 0x30            |                    |                   |                |               |         |                        
+| ADCR |           | 0x31            |                    |                   |                |               |         |                        
+| SUBR |           | 0x32            |                    |                   |                |               |         |                        
+| SBCR |           | 0x33            |                    |                   |                |               |         |                        
+| ANDR |           | 0x34            |                    |                   |                |               |         |                        
+| ORRR |           | 0x35            |                    |                   |                |               |         |                        
+| XORR |           | 0x36            |                    |                   |                |               |         |                        
+| LOAD |           | 0x37            |                    |                   |                |               |         |                        
+| CMPR |           | 0x3A            |                    |                   |                |               |         |                        
+| TSAR |           | 0x3C            |                    |                   |                |               |         |                        
+| TSXR |           | 0x3E            |                    |                   |                |               |         |                        
+| COPR |           | 0x3F            |                    |                   |                |               |         |                        
+|=================================================================================================================================================
+|===================================================================================================================================================
+|      | Immediate | Register Direct | Indirect Immediate | Indirect Register | Post Increment | Pre Decrement | Implied | Immediate (Short+Shift) |
+| ADDI | 0x00      |                 |                    |                   |                |               |         |                         |
+| ADCI | 0x01      |                 |                    |                   |                |               |         |                         |
+| SUBI | 0x02      |                 |                    |                   |                |               |         |                         |
+| SBCI | 0x03      |                 |                    |                   |                |               |         |                         |
+| ANDI | 0x04      |                 |                    |                   |                |               |         |                         |
+| ORRI | 0x05      |                 |                    |                   |                |               |         |                         |
+| XORI | 0x06      |                 |                    |                   |                |               |         |                         |
+| LOAD | 0x07      |                 |                    |                   |                |               |         |                         |
+| CMPI | 0x0A      |                 |                    |                   |                |               |         |                         |
+| TSAI | 0x0C      |                 |                    |                   |                |               |         |                         |
+| TSXI | 0x0E      |                 |                    |                   |                |               |         |                         |
+| COPI | 0x0F      |                 |                    |                   |                |               |         |                         |
+| STOR |           |                 | 0x10               | 0x11              |                | 0x13          |         |                         |
+| LOAD |           |                 | 0x14               | 0x15              | 0x17           |               |         |                         |
+| LDEA |           |                 | 0x18               | 0x19              |                |               |         |                         |
+| BRAN |           |                 | 0x1A               | 0x1B              |                |               |         |                         |
+| LJSR |           |                 | 0x1C               | 0x1D              |                |               |         |                         |
+| BRSR |           |                 | 0x1E               | 0x1F              |                |               |         |                         |
+| ADDI |           |                 |                    |                   |                |               |         | 0x20                    |
+| ADCI |           |                 |                    |                   |                |               |         | 0x21                    |
+| SUBI |           |                 |                    |                   |                |               |         | 0x22                    |
+| SBCI |           |                 |                    |                   |                |               |         | 0x23                    |
+| ANDI |           |                 |                    |                   |                |               |         | 0x24                    |
+| ORRI |           |                 |                    |                   |                |               |         | 0x25                    |
+| XORI |           |                 |                    |                   |                |               |         | 0x26                    |
+| LOAD |           |                 |                    |                   |                |               |         | 0x27                    |
+| CMPI |           |                 |                    |                   |                |               |         | 0x2A                    |
+| TSAI |           |                 |                    |                   |                |               |         | 0x2C                    |
+| TSXI |           |                 |                    |                   |                |               |         | 0x2E                    |
+| COPI |           |                 |                    |                   |                |               |         | 0x2F                    |
+| ADDR |           | 0x30            |                    |                   |                |               |         |                         |
+| ADCR |           | 0x31            |                    |                   |                |               |         |                         |
+| SUBR |           | 0x32            |                    |                   |                |               |         |                         |
+| SBCR |           | 0x33            |                    |                   |                |               |         |                         |
+| ANDR |           | 0x34            |                    |                   |                |               |         |                         |
+| ORRR |           | 0x35            |                    |                   |                |               |         |                         |
+| XORR |           | 0x36            |                    |                   |                |               |         |                         |
+| LOAD |           | 0x37            |                    |                   |                |               |         |                         |
+| CMPR |           | 0x3A            |                    |                   |                |               |         |                         |
+| TSAR |           | 0x3C            |                    |                   |                |               |         |                         |
+| TSXR |           | 0x3E            |                    |                   |                |               |         |                         |
+| COPR |           | 0x3F            |                    |                   |                |               |         |                         |
+|===================================================================================================================================================
+
+
+
 = Memory Layout
 
 The CPU will currently always expect a vector table at 0x0000_0000-0x0000_00FF.
@@ -90,3 +209,5 @@ The CPU will currently always expect a vector table at 0x0000_0000-0x0000_00FF.
 The most important vector being the 0x0 which is the reset vector and tells the CPU where to jump to for the first instruction.
 
 The exception vectors are listed in link:definitions.rs[https://github.com/NoxHarmonium/sirc/blob/main/sirc-vm/peripheral-cpu/src/coprocessors/exception_unit/definitions.rs]
+
+Other than that, the memory layout is flexible as it can be specified in the vector table.
