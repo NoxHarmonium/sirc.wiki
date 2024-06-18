@@ -45,7 +45,7 @@ An implied instruction is made up of:
 
 == Immediate
 
-An instruction can encode a fixed 16-bit argument into the instruction. For example "BRAN #-3"
+An instruction can encode a fixed 16-bit operand into the instruction. For example "BRAN #-3"
 
 An immediate instruction is made up of:
 
@@ -54,7 +54,39 @@ An immediate instruction is made up of:
 . 4 bit register identifier
 . 16 bit value
 . 2 bit address register a, p or s (if any)
-. 4 bit conditions flags
+. 4 bit condition flags
 
+== Immediate (with shift)
 
+Similar to immediate instruction but encoded fixed value can only be 8-bit to allow room for the shift information. For example "ADDI r1, #2, ASL #1"
 
+An immediate (with shift) instruction is made up of:
+
+.Ordered
+. 6 bit instruction identifier (max 64 instructions)
+. 4 bit register identifier
+. 8 bit value
+. 8 bit shift (1 bit operand, 3 bit shift type, 4 bit shift count)
+. 2 bit address register a, p or s (if any)
+. 4 bit condition flags
+
+== Register
+
+Used for operations on multiple registers. Since register IDs are only 4 bits it can support three register operand and an optional shift.  For example "ADDI r1, r2, r3, ASL #1"
+
+.Ordered
+. 6 bit instruction identifier (max 64 instructions)
+. 4 bit register identifier
+. 4 bit register identifier
+. 4 bit register identifier
+. 8 bit shift (1 bit operand, 3 bit shift type, 4 bit shift count)
+. 2 bit address register a, p or s (if any)
+. 4 bit condition flags
+
+= Memory Layout
+
+The CPU will currently always expect a vector table at 0x0000_0000-0x0000_00FF.
+
+The most important vector being the 0x0 which is the reset vector and tells the CPU where to jump to for the first instruction.
+
+The exception vectors are listed in link:definitions.rs[https://github.com/NoxHarmonium/sirc/blob/main/sirc-vm/peripheral-cpu/src/coprocessors/exception_unit/definitions.rs]
