@@ -17,6 +17,8 @@ The SIRC CPU is a RISC load/store based CPU that takes heavy influences from ear
 Similar to MIPS, it does not have any microcode. The main CPU loop has six stages for each instruction, which means that all instructions take six clocks/cycles to execute, regardless of the operation. This could be considered wasteful for instructions that don't need all six stages to execute (e.g. instructions without a memory access) but it makes the design simpler.
 
 The six stages are:
+
+....
 .Ordered
 . Instruction Fetch (first word)
 . Instruction Fetch (second word)
@@ -24,6 +26,7 @@ The six stages are:
 . Instruction Execution (and address calculation)
 . Memory Access (read/write or nop)
 . Write back (to registers)
+....
 
 = Instruction Format
 
@@ -34,21 +37,27 @@ There are four kinds of instructions:
 An instruction that not need any arguments to execute. For example "NOOP".
 
 An implied instruction is made up of:
+
+....
 .Ordered
 . 6 bit instruction identifier
 . 22 bit reserved
 . 4 bit condition flags
+....
 
 == Immediate
 
 An instruction can encode a fixed 16-bit argument into the instruction. For example "BRAN #-3"
 
 An immediate instruction is made up of:
+
+....
 .Ordered
 . 6 bit instruction identifier (max 64 instructions)
 . 4 bit register identifier
 . 16 bit value
 . 2 bit address register a, p or s (if any)
 . 4 bit conditions flags
+....
 
 
