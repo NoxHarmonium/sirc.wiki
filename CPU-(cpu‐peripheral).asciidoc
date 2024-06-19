@@ -32,7 +32,7 @@ The logic was based on https://www.cs.umd.edu/users/meesh/cmsc411/website/handou
 There are 16 addressable registers: r1, r2, r3, r4, r5, r6, r7, lh, ll, ah, al, sh, sl, ph, pl, sr
 
 The registers starting with "r" are general purpose registers.
-The registers starting with "l", "a", "s", and "p" are address registers can be used in pairs when a 24-bit address is needed.
+The registers starting with "l", "a", "s", and "p" are address registers can be used in pairs when 24-bit addressing is needed. The high byte of the high address register can not map to any address pins but it is still possible to store things in there for things like tagged pointers.
 The high side of each address register pair are considered privileged and can only be written to in supervisor mode.
 The "sr" register is the status register. The upper half of it is privileged and can only be written to or read from in supervisor mode.
 
