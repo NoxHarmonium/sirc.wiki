@@ -148,9 +148,7 @@ Implied::
 Short Immediate::
     Same as immediate but the value can only be 8-bit. This is to allow room for shift information. (e.g. #123)
 
-TODO: This table mixes up source/destination addressing. Maybe should be split into two tables, one for source and one for destination
-
-Source Addressing
+Supported source addressing for each instruction
 
 [cols="9*", options="header"]
 |=================================================================================================================================================
@@ -199,7 +197,7 @@ Source Addressing
 | COPR |           | 0x3F            |                    |                   |                |               |         |                        
 |=================================================================================================================================================
 
-Destination Addressing:
+Supported destination addressing for each instruction
 
 [cols="9*", options="header"]
 |===========================================================================================================================================================
