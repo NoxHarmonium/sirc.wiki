@@ -1,0 +1,9 @@
+= SIRC Home
+
+See the sidebar on the right for various topics.
+
+== FPGA Target
+
+ulx3s (https://www.crowdsupply.com/radiona/ulx3s#products)
+
+
