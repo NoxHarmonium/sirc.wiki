@@ -56,6 +56,7 @@ CMPI r6, #4
 ADDR|>> r1, r2, r3, LSR #4
 ....
 
+There are example projects written in SIRC ASM under link:the examples directory[https://github.com/NoxHarmonium/sirc/tree/main/examples] too.
 
 == Instruction Format
 
