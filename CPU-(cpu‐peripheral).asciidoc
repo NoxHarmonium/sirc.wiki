@@ -148,6 +148,8 @@ Implied::
 Short Immediate::
     Same as immediate but the value can only be 8-bit. This is to allow room for shift information. (e.g. #123)
 
+All the (non-pseudo) instructions are listed below with their opcode in hexadecimal.
+
 Supported source addressing for each instruction
 
 [cols="9*", options="header"]
@@ -245,6 +247,13 @@ Supported destination addressing for each instruction
 | TSXR |           | 0x3E            |                    |                   |                |               |                   |                        
 | COPR |           | 0x3F            |                    |                   |                |               |                   |                        
 |===========================================================================================================================================================
+
+To try and simplify the hardware and avoid microcode, part of how each instruction functions is encoded into the instruction bit pattern. For example, All ALU instructions that have an immediate operand start with 0x0, short immediate with 0x2 and register with 0x3.
+For another example, ALU instructions from 0x_0-0x_7 will save the result to a destination register and ALU instructions from 0x_8-0x_F will not. This means that ANDI (AND immediate) (0x04) becomes TSAI (test AND immediate) (0x0C) by adding 0x8.
+
+Some instructions don't really make sense, such as a test version of ORRI (OR immediate), so they are left undocumented.
+
+Instructions 0x08, 0x09, 0x0B, 0x0D, 0x28, 0x29, 0x2B, 0x2D, 0x38, 0x39, 0x3B, 0x3D have no mnemonic and are considered "undocumented instructions". Executing them will probably do something, but probably not something very useful. What each of those instructions does will depend on the hardware implementation and will probably change between CPU revisions.
 
 = Memory Layout
 
