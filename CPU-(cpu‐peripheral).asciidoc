@@ -26,6 +26,157 @@ The six stages are:
 . Memory Access (read/write or nop)
 . Write back (to registers)
 
+The logic was based on https://www.cs.umd.edu/users/meesh/cmsc411/website/handouts/Simple_Operation_of_MIPS.htm (Thanks!)
+
+The entire logic for the execution co-processor can be defined as follows:
+
+....
+1. Instruction Fetch (IF) (1/2)
+
+IR[0] <- Mem[PC]          ; Instruction Register (high word), Program Counter
+
+2. Instruction Fetch (IF) (2/2)
+
+IR[1] <- Mem[PC+1]        ; Instruction Register (low word), Program Counter
+NPC <- PC + 2		      ; Next Program Counter
+
+3. Decode/Register Fetch (ID)
+
+Ins = Instruction
+Des = Destination
+SrA = Source Operand A
+SrB = Source Operand B
+Con = Condition Flags
+imm = Immediate value (from instruction)
+Adr = Source Address Register
+AdrL = The index of the lower source address register (in the VM register indexes)
+AdrH = The index of the higher source address register (in the VM register indexes)
+Sr = Value of status register
+addr_inc = Value added onto address register in later stage (if applicable)
+
+; Prime versions (e.g. SrA' are the actual dereferenced value, rather than the index)
+
+; Get the raw values/indexes
+; Some might have garbage in them (be invalid) depending on the instruction type
+Ins <- IR(0..5)
+Des <- IR(6..9)
+SrA <- IR(10..13)
+SrB <- IR(14..17)
+Con <- IR(28..31)
+imm <- IR(10..26)
+Adr <- IR(24..27)
+
+; Times two because one address register index refers to a pair of address registers (32 bit)
+AdL <- (Adr * 2) + 8
+AdH <- (Adr * 2) + 7
+
+; Times two because one address register index refers to a pair of address registers (32 bit)
+DesAdL <- (Des * 2) + 8
+DesAdH <- (Des * 2) + 7
+
+Des' = Regs[Des]
+SrA' = Regs[SrA]
+SrB' = Regs[SrB]
+AdL' <- Regs[AdrIdxL]
+AdH' <- Regs[AdrIdxH]
+Con' <- condition_decode(Con, Regs[sr])
+Sr  <- Regs[sr]
+
+if (I == LOAD (a)+) addr_inc <- 1      ; Post increment
+if (I == STOR -(a)) addr_inc <- -1     ; Pre decrement
+else                addr_inc <- 0
+
+
+4. Execution (EX)
+
+one of the following:
+
+a. Cond == 0 || No Operation
+
+NOP
+
+b. Memory Reference (reg displacement)
+
+if (addr_inc == -1)   ; Pre decrement
+    ALUoutput <- SrA' + AdL' + addr_inc
+else
+    ALUoutput <- SrA' + AdL'
+
+c. Memory Reference (imm displacement)
+
+if (addr_inc == -1)   ; Pre decrement
+    ALUoutput <- imm + AdL' + addr_inc
+else
+    ALUoutput <- imm + AdL'
+
+d. Register-Register ALU:
+
+ALUoutput <- SrA' op SrB'
+Regs[sr] <- status(SrA' op SrB', Sr)
+
+e. Register-Immediate ALU operation:
+
+ALUoutput <- Des' op imm
+Regs[sr] <- status(Des' op imm, Sr)
+
+f. Branch:
+
+ALUoutput <- PC + imm
+
+5. Memory access/branch completion (MEM):
+
+one of the following:
+
+a. Memory load
+
+LMD <- Mem[AdrH | ALUOutput]
+
+b. Memory store
+
+Mem[AdrH | ALUOutput] <- A
+
+c. Branch/Jump
+
+if (Cond') {
+    L <- PC
+    PC <- [AdrH | ALUOutput]
+}
+else {
+    PC <- NPC
+}
+
+6. Write-back cycle (WB):
+
+one of the following:
+
+a. Memory load
+
+Regs[Des] <- LMD
+
+b. Register-Register ALU or Register-Immediate ALU:
+
+Regs[Des] <- ALUoutput
+
+c. Load Effective Address
+
+Regs[DesAdL] <- ALUOutput
+Regs[DesAdH] <- AdrH
+
+d. Else:
+
+NOP
+....
+
+== Registers
+
+There are 16 addressable registers: r1, r2, r3, r4, r5, r6, r7, lh, ll, ah, al, sh, sl, ph, pl, sr
+
+The registers starting with "r" are general purpose registers.
+The registers starting with "l", "a", "s", and "p" are address registers can be used in pairs when a 24-bit address is needed.
+The high side of each address register pair are considered privileged and can only be written to in supervisor mode.
+The "sr" register is the status register. The upper half of it is privileged and can only be written to or read from in supervisor mode.
+
+
 == Assembly Syntax
 
 This pseudo grammar I just made up to get this done quickly shows how an instruction is made up of a lot of optional components (note to self, define in BNF or something)
