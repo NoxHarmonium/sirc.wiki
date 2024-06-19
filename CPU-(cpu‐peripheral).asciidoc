@@ -71,6 +71,31 @@ ADDR|>> r1, r2, r3, LSR #4
 
 There are example projects written in SIRC ASM under the examples directory https://github.com/NoxHarmonium/sirc/tree/main/examples too.
 
+=== Meta Instructions
+
+Some mnemonics don't map directly to an instruction, but are assembled into a specific instruction. These are called meta instructions.
+
+For example:
+
+....
+RETS ; Return from subroutine
+; Assembles to LDEA p, (l)
+; -- Copy the contents of the link register to the program counter
+
+NOOP ; No operation
+; Assembles to ADDI r1, #0
+; -- Adding zero to a register does nothing (when status register update is disabled)
+
+WAIT ; Wait for exception
+; Assembles to COP #0x1F00
+; -- Transfers control to co-processor 1 (the exception CoP) with opcode 0xF00
+
+RETE ; Return from exception
+; Assembles to COP #0x1A00
+; -- Transfers control to co-processor 1 (the exception CoP) with opcode 0xA00
+
+....
+
 == Instruction Format
 
 There are four kinds of instructions that the CPU can decode:
@@ -257,6 +282,40 @@ Some instructions don't really make sense, such as a test version of ORRI (OR im
 
 Instructions 0x08, 0x09, 0x0B, 0x0D, 0x28, 0x29, 0x2B, 0x2D, 0x38, 0x39, 0x3B, 0x3D have no mnemonic and are considered "undocumented instructions". Executing them will probably do something, but probably not something very useful. What each of those instructions does will depend on the hardware implementation and will probably change between CPU revisions.
 
+== Memory Access Instructions (0x10-0x1F)
+
+These are the memory access and branch instructions which are a bit special since they aren't just an operation on a register.
+
+The instructions at 0x10-0x1F follow a pattern to (hopefully) simplify the decoder.
+
+[cols="7*", options="header"]
+|==================================================================================================================================================================
+| 7 | 6 | 5 | 4        | 3/2                                                                | 1                                        | 0                         
+| ? | ? | ? | Always 1 | 00 = Store 01 = Load 10 = Load Address 11 = Load Address With Link | 0 = Both Registers 1 = Only Low Register | 0 = Immediate 1 = Register
+|==================================================================================================================================================================
+
+
+E.g.
+
+LDEA (LONG JUMP) Immediate would be:
+Load Address: 10
+Both Registers: 0
+Immediate: 0
+
+= 0x18
+
+Where as LJSR Immediate would be:
+Load Address with Link: 11
+Both Registers: 0
+Immediate: 0
+
+= 0xC
+
+The second bit is used to distinguish between operations that write to both registers in an address register pair, vs ones that only write to the lower register.
+Why do we need instructions that only write to the lower register? Because when the system mode/privileged bit is not set, updating the upper register
+in an address register pair is illegal to prevent escaping the bank/segment and provide a crude memory protection.
+
+
 = Memory Layout
 
 The CPU will currently always expect a vector table at 0x0000_0000-0x0000_00FF.
@@ -266,3 +325,8 @@ The most important vector being the 0x0 which is the reset vector and tells the 
 The exception vectors are listed in link:definitions.rs[https://github.com/NoxHarmonium/sirc/blob/main/sirc-vm/peripheral-cpu/src/coprocessors/exception_unit/definitions.rs]
 
 Other than that, the memory layout is flexible as it can be specified in the vector table.
+
+= Things pending documentation
+
+. Notation for status register update source
+
