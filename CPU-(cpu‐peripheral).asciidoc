@@ -18,7 +18,6 @@ Similar to MIPS, it does not have any microcode. The main CPU loop has six stage
 
 The six stages are:
 
-
 .Ordered
 . Instruction Fetch (first word)
 . Instruction Fetch (second word)
@@ -26,6 +25,37 @@ The six stages are:
 . Instruction Execution (and address calculation)
 . Memory Access (read/write or nop)
 . Write back (to registers)
+
+== Assembly Syntax
+
+This pseudo grammar I just made up to get this done quickly shows how an instruction is made up of a lot of optional components (note to self, define in BNF or something)
+
+...
+mnemonic(|optional-condition-code){0-1} (addressing mode, ){0-3} (optional-shift-definition){0,1}
+...
+
+Some examples:
+
+...
+; Do nothing (implied instruction)
+NOOP
+
+; Return from subroutine if zero bit is set in SR (last compare was equal)
+RETS|==
+
+; Load the value in memory pointed to by address register pair "a" + 1 into r1
+LOAD r1, (#1, a)
+
+; Take the value of r2, shift it left by 2, add it to r1 and store the result back to r1 
+ADDI r1, r2, ASL #2
+
+; "Compare" the value in r6 with #4 and put the result in the status register
+CMPI r6, #4
+
+; Get the value in r2, shift it left by 4, add it to the value in r3 and store it back in r1 (only if the result of the last compare indicated that the first operand was greater than the second operand)
+ADDR|>> r1, r2, r3, LSR #4
+...
+
 
 == Instruction Format
 
