@@ -12,6 +12,33 @@ The SIRC CPU is a RISC load/store based CPU that takes heavy influences from ear
 |Fixed 32 bit
 |=== 
 
+= Design Goals
+
+The main inspiration for SIRC is the SNES (which has a 6502) and to a less extent the Sega Genesis/Mega Drive which has a 68k.
+
+The CPU should be basic (e.g. no superscalar) but it does not need to be as simple as the 6502, and can take inspiration from other CPUs available around that time (68k, ARM6, MIPS, x86, etc.).
+
+It will be strictly 16 bit. One exception is that memory addresses can be 24 bit by synthesising the address by from two 16 bit registers, as a 16 bit address space is too limiting (even the SNES has 24 bit addressing).
+
+Instructions will be strictly 32 bit for instruction decoder simplicity reasons.
+
+== RISC
+
+Prioritise a design that is simple and fast to execute, over complex instructions.
+
+The advantages here are:
+
+* Simpler CPU design (easier for me define in Verilog)
+* Allows for performance improvements in future revisions (pipelining, prefetching, etc.?)
+
+The disadvantages:
+
+* Poor ergonomics for developers writing straight assembler code without a compiler
+* Larger binary sizes (could be an issue with the limited RAM/ROM available at the target generation)
+* More instruction fetches (2x16 bit fetches for each instruction)
+
+It will be a load/store architecture which simplifies the CPU design by restricting the ALU to only operating on registers.
+
 = Execution Model
 
 Similar to MIPS, it does not have any microcode. The main CPU loop has six stages for each instruction, which means that all instructions take six clocks/cycles to execute, regardless of the operation. This could be considered wasteful for instructions that don't need all six stages to execute (e.g. instructions without a memory access) but it makes the design simpler.
