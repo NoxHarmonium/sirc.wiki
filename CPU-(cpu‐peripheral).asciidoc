@@ -248,6 +248,8 @@ Supported destination addressing for each instruction
 | COPR |           | 0x3F            |                    |                   |                |               |                   |                        
 |===========================================================================================================================================================
 
+Opcodes with a "*" directly refer to an address register pair (a, p, s, or l), rather than a single register like ah.
+
 To try and simplify the hardware and avoid microcode, part of how each instruction functions is encoded into the instruction bit pattern. For example, All ALU instructions that have an immediate operand start with 0x0, short immediate with 0x2 and register with 0x3.
 For another example, ALU instructions from 0x_0-0x_7 will save the result to a destination register and ALU instructions from 0x_8-0x_F will not. This means that ANDI (AND immediate) (0x04) becomes TSAI (test AND immediate) (0x0C) by adding 0x8.
 
