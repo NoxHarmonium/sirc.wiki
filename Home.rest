@@ -2,4 +2,4 @@
 SIRC Home
 ================
 
-https://github.com/NoxHarmonium/sirc/wiki/CPU-(cpu%E2%80%90peripheral)
+See the sidebar on the right for various topics.
