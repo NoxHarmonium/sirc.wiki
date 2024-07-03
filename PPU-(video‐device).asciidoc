@@ -124,6 +124,18 @@ Tilemap Size: Default (0) is single, 1 is double (two tile maps)
 |Base address in VRAM segment of sprite tile data|
 |====
 
+== 0x0013 : Status Register
+
+Not much here yet, but will probably be populated with more things after the PPU is fleshed out more
+
+Output Mode Flag: 0 = NTSC, 1 = PAL
+
+[cols="3"]
+|====
+|0-3|4|5-F
+|PPU Version|Output Mode Flag|Reserved
+|====
+
 Potential features:
 
 - Some sort of nice transparency effects? https://wiki.superfamicom.org/transparency
