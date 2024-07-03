@@ -65,7 +65,7 @@ Default (0) is 8x8, 1 is 16x16
 [cols="16"]
 |====
 |0|1|2|3|4|5|6|7|8|9|A|B|C|D|E|F
-|B1 Size Toggle|B2 Size Toggle|B3 Size Toggle|Reserved|S1 Size Toggle|S2 Size Toggle|S3 Size Toggle|Reserved|-|-|-|-|-|-|-|-|-
+|B1 Size Toggle|B2 Size Toggle|B3 Size Toggle|Reserved|S1 Size Toggle|S2 Size Toggle|S3 Size Toggle|Reserved|B1 Tilemap Size X Toggle|B2 Tilemap Size X Toggle|B3 Tilemap Size X Toggle|Reserved|B1 Tilemap Size Y Toggle|B2 Tilemap Size Y Toggle|B3 Tilemap Size Y Toggle|Reserved
 |====
 
 == 0x0002 - 0x0005 : BG Tilemap Addresses
