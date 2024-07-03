@@ -60,7 +60,8 @@ Front S1 B1 S2 B2 S3 B3 Back
 
 == 0x0001 : Tile Sizes
 
-Default (0) is 8x8, 1 is 16x16
+Tile Size: Default (0) is 8x8, 1 is 16x16
+Tilemap Size: Default (0) is single, 1 is double (two tile maps)
 
 [cols="16"]
 |====
