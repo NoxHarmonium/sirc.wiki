@@ -136,6 +136,18 @@ Output Mode Flag: 0 = NTSC, 1 = PAL
 |PPU Version|Output Mode Flag|Reserved
 |====
 
+= Values
+
+== Tilemap Entry
+
+Each tilemap entry is a 16 bit word with the following format:
+
+[cols="5"]
+|====
+|0|1|2|3-5|6-F|
+|Flip Vertical|Flip Horizontal|Priority|Palette Selection|Tile index|
+|====
+
 Potential features:
 
 - Some sort of nice transparency effects? https://wiki.superfamicom.org/transparency
