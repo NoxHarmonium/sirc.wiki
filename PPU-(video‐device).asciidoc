@@ -144,8 +144,8 @@ Each tilemap entry is a 16 bit word in a 32x32 table with the following format:
 
 [cols="5"]
 |====
-|0|1|2|3-5|6-F|
-|Flip Vertical|Flip Horizontal|Priority|Palette Selection|Tile index|
+|0|1|2|3-5|6-F
+|Flip Vertical|Flip Horizontal|Priority|Palette Selection|Tile index
 |====
 
 = Other
