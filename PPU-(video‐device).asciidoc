@@ -149,10 +149,16 @@ Each tilemap entry is a 16 bit word in a 32x32 table with the following format:
 |====
 
 Flip Vertical: Flips the tile in the y axis
+
 Flip Horizontal: Flips the tile in the x axis
+
 Priority: 0 if the background appears behind the sprites, 1 if it is in front of the sprites
+
 Palette Selection: Select the palette
+
 Tile index: Selects the tile
+
+TODO: Does each background get a different palette offset?
 
 = Other
 
