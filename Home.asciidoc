@@ -1,5 +1,7 @@
 = SIRC Home
 
+*CPU page is superseded by the reference manual https://github.com/NoxHarmonium/sirc/blob/main/docs/reference/SIRC-1-reference-manual.pdf*
+
 See the sidebar on the right for various topics.
 
 == FPGA Target
